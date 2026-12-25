@@ -116,6 +116,13 @@ p { margin: 0; }
 .button:hover, button:hover { border-color: var(--accent); color: var(--accent); }
 .button-primary { border-color: var(--loud); background: var(--loud); color: var(--bg); }
 .button-primary:hover { border-color: var(--loud-hover); background: var(--loud-hover); color: var(--bg); }
+.actions .button { position: relative; transition: transform .18s ease-out, box-shadow .18s ease-out, background-color .18s ease-out, border-color .18s ease-out; }
+/* Keeps the pointer over the button while it is lifted, so the hover does not flicker. */
+.actions .button::after { content: ""; position: absolute; inset: 0 0 -6px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .actions .button:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 10px 22px rgba(255, 255, 255, .13); }
+  .actions .button:active { transform: none; box-shadow: none; }
+}
 
 .hero-stack { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 1.25rem 2rem; margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
 .hero-stack dt { color: var(--muted); font-size: .85rem; }

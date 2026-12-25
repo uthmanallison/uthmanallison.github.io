@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="How AwaLedger separates transactional finance operations from AI processing with an outbox, Pub/Sub, duplicate locks, and idempotent webhooks.">
-  <meta name="theme-color" content="#07111B">
+  <meta name="theme-color" content="#0b0b0b">
   <meta property="og:type" content="article">
   <meta property="og:title" content="AwaLedger Backend &amp; AI System Case Study | Uthman Allison">
   <meta property="og:description" content="A transactional FastAPI backend and resilient Gemini worker connected by durable delivery contracts.">
@@ -42,25 +42,25 @@
         <div class="case-content">
           <p>Four boundaries have distinct failure behavior: the database transaction, message delivery, AI work, and result callback.</p>
           <div class="system-map" role="img" aria-label="A document request reaches the FastAPI backend, which commits financial state and an outbox event in PostgreSQL. A dispatcher publishes to Pub/Sub. The worker acquires a Redis lock, obtains typed Gemini results, and posts a secure idempotent webhook back to the API.">
-            <div class="map-row" style="--map-columns:5">
+            <div class="map-row">
               <div class="map-node"><strong>Client document</strong><span>Authenticated request</span></div>
-              <div class="map-arrow" aria-hidden="true">→</div>
+              <div class="map-arrow" aria-hidden="true"></div>
               <div class="map-node"><strong>FastAPI backend</strong><span>Domain and use cases</span></div>
-              <div class="map-arrow" aria-hidden="true">→</div>
+              <div class="map-arrow" aria-hidden="true"></div>
               <div class="map-node"><strong>PostgreSQL</strong><span>State + outbox atomically</span></div>
             </div>
-            <div class="map-row" style="--map-columns:7">
+            <div class="map-row">
               <div class="map-node"><strong>Outbox dispatcher</strong><span>Claim, publish, retry</span></div>
-              <div class="map-arrow" aria-hidden="true">→</div>
+              <div class="map-arrow" aria-hidden="true"></div>
               <div class="map-node"><strong>Pub/Sub</strong><span>At-least-once delivery</span></div>
-              <div class="map-arrow" aria-hidden="true">→</div>
+              <div class="map-arrow" aria-hidden="true"></div>
               <div class="map-node"><strong>Worker + Redis</strong><span>Validate and lock</span></div>
-              <div class="map-arrow" aria-hidden="true">→</div>
+              <div class="map-arrow" aria-hidden="true"></div>
               <div class="map-node"><strong>Gemini</strong><span>Typed classification</span></div>
             </div>
-            <div class="map-row" style="--map-columns:3">
+            <div class="map-row">
               <div class="map-node"><strong>Secure webhook</strong><span>Bounded retry + idempotency key</span></div>
-              <div class="map-arrow" aria-hidden="true">→</div>
+              <div class="map-arrow" aria-hidden="true"></div>
               <div class="map-node"><strong>Persisted insight</strong><span>Backend owns final state</span></div>
             </div>
             <p class="map-note">The worker acknowledges only after the result is safely accepted or the failure is classified as permanent. Retryable failures are negatively acknowledged.</p>

@@ -77,10 +77,9 @@ FastAPI \\
 NestJS \\
 Node.js \\
 REST APIs \\
-PostgreSQL \\
-Redis \\
-LangGraph \\
-LangChain \\
+PostgreSQL, Redis \\
+Celery \\
+LangChain, LangGraph \\
 RAG \& AI agents \\
 LLM fine-tuning
 
@@ -98,7 +97,6 @@ LLM fine-tuning
 % Cloud Computing \\
 % Geo-spatial Analysis \\
 
-\sectionspace % Some white space after the section
 
 % \subsection{Machine Learning}
 % Regression \\
@@ -109,10 +107,10 @@ LLM fine-tuning
 % Cluster Analyses \\
 % Computer Vision \\
 
-\sectionspace % Some white space after the section
 
 \subsection{Software}
 AWS \\
+Google Cloud \\
 Docker \\
 Git and GitHub \\
 TensorFlow \\
@@ -135,7 +133,7 @@ PyTorch \\
 \sectionspace % Some white space after the section
 
 \subsection{AWS re/Start}
-\descript{Amazon Web Services}
+\descript{Amazon Web Services, Lonadek}
 \location{2021}
 
 \sectionspace % Some white space after the section
@@ -181,14 +179,41 @@ Dissertation: \href{https://github.com/alliwene/msc-project}{\bf Optimizing Deep
 
 \section{Experience}
 
-\runsubsection{Awaledger}
-\descript{| Backend Engineer}
+\runsubsection{SupportIQ}
+\descript{| Backend Engineer (Part-time)}
 
-\location{April 2025 – April 2026 | Remote}
+\location{July 2026 – Present | Remote}
 \vspace{\topsep} % Hacky fix for awkward extra vertical space
 \begin{tightitemize}
-  \item Built FastAPI services that convert handwritten records into structured ledgers using Google Cloud Vision OCR and LangChain with OpenAI models.
-  \item Designed asynchronous PostgreSQL, Redis, and Pub/Sub workflows; secured and operated them with OAuth2, JWT, signed URLs, Alembic migrations, structured logging, and pytest.
+  \item Building the FastAPI backend of an early-stage, multi-tenant AI customer support platform, including subscription billing.
+\end{tightitemize}
+
+\sectionspace % Some white space after the section
+
+%------------------------------------------------
+
+\runsubsection{AI-4AI}
+\descript{| Backend Engineer (Volunteer)}
+
+\location{April 2026 – Present | Remote}
+\begin{tightitemize}
+  \item Building the NestJS and TypeScript API and admin app for an offline-first AI literacy platform.
+  \item Designing PostgreSQL data models and versioned migrations for content publishing, assessments, and reliable progress synchronization.
+\end{tightitemize}
+
+\sectionspace % Some white space after the section
+
+%------------------------------------------------
+
+\runsubsection{Awaledger}
+\descript{| Backend Engineer (Part-time)}
+
+\location{May 2025 – April 2026 | Remote}
+\begin{tightitemize}
+  \item Built the FastAPI and PostgreSQL backend, on clean architecture, for an AI bookkeeping product for African small businesses.
+  \item Built receipt OCR ingestion with Google Cloud Vision, LLM text refinement, content-hash de-duplication, and async uploads to Google Cloud Storage.
+  \item Built a GCP Pub/Sub insights worker using Gemini through LangChain, with Redis locks against duplicate processing and webhooks to the API.
+  \item Added a transactional outbox, idempotent webhooks, refresh-token authentication, rate limiting, and a security and performance audit.
   % \item Delivering AI-powered financial insights: classifications, trends, anomaly flags—via Google Pub/Sub streaming with PostgreSQL persistence and Redis caching.
   % \item Engineering a scalable FastAPI backend (hexagonal architecture), implementing async PostgreSQL with SQLAlchemy/SQLModel and asyncpg, and validating data with Pydantic + OpenAPI.
   % \item Hardening identity and data by enforcing OAuth2, JWT (PyJWT), and bcrypt; handling email verification and password resets with itsdangerous + FastAPI-Mail; guarding APIs with SlowAPI rate limits, CORS, and Google Cloud Storage V4 signed URLs.
@@ -200,32 +225,15 @@ Dissertation: \href{https://github.com/alliwene/msc-project}{\bf Optimizing Deep
 
 %------------------------------------------------
 
-% \runsubsection{AI-4AI}
-% \descript{| Backend Engineer}
-
-% \location{April 2026 – Present | Remote}
-% \vspace{\topsep} % Hacky fix for awkward extra vertical space
-% \begin{tightitemize}
-%   \item Developing the NestJS and TypeScript backend for an offline-first AI literacy platform covering course delivery, enrollment, assessments, and learner progress.
-%   \item Designing PostgreSQL and TypeORM data models and versioned migrations for content publishing, stable assessment identity, and reliable progress synchronization.
-%   \item Integrating Firebase authentication, S3-compatible object storage, Resend email delivery, and Bull/Redis background jobs.
-%   \item Improving production reliability with Vitest coverage, OpenTelemetry tracing, health checks, CI workflows, and migration-driven Railway deployments.
-% \end{tightitemize}
-
-% \sectionspace % Some white space after the section
-
-%------------------------------------------------
-
 \runsubsection{Tog Lab}
 \descript{| Backend Engineer}
 
 \location{August 2022 – March 2025 | Remote}
-\vspace{\topsep} % Hacky fix for awkward extra vertical space
 \begin{tightitemize}
   \item Architected and maintained NestJS microservices backed by Prisma-managed relational schemas and Redis-based session and chat persistence.
-  \item Implemented authentication with AWS Cognito and event-driven handlers with AWS Lambda and S3, then automated delivery through AWS CodePipeline and AWS CDK.
+  \item Implemented authentication with AWS Cognito and event-driven handlers with AWS Lambda and S3, then automated delivery with CodePipeline and CDK.
   \item Built a RAG chatbot using LangChain, TypeScript, React/Next.js, and company content as the knowledge base.
-  \item Engineered a multi-agent conversational AI workflow using Flowise AI and Pinecone, with Python ingestion pipelines built on Unstructured and LangChain.
+  \item Engineered a multi-agent conversational AI workflow using Flowise AI and Pinecone, with Python ingestion using Unstructured and LangChain.
 \end{tightitemize}
 
 \sectionspace % Some white space after the section
@@ -252,8 +260,7 @@ Dissertation: \href{https://github.com/alliwene/msc-project}{\bf Optimizing Deep
 \runsubsection{HiiT Plc.}
 \descript{| AWS Cloud Instructor}
 
-\location{June 2022 – September 2022 | Remote}
-\vspace{\topsep} % Hacky fix for awkward extra vertical space
+\location{July 2022 – September 2022 | Remote}
 \begin{tightitemize}
 \item Taught AWS compute, storage, networking, security, and database services to learners preparing for the AWS Cloud Practitioner examination.
 \item Led hands-on labs through the AWS Management Console and command-line interface to reinforce practical cloud skills.

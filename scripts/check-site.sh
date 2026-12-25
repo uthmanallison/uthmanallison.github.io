@@ -12,7 +12,7 @@ privacy/index.html
 
 for page in $pages; do
   test -f "$page"
-  tidy_output=$(tidy -utf8 --new-blocklevel-tags header,nav,main,section,article,aside,footer --new-inline-tags time -quiet -errors "$page" 2>&1 || true)
+  tidy_output=$(tidy -utf8 --new-blocklevel-tags header,nav,main,section,article,aside,footer,figure,figcaption --new-inline-tags time,svg,g,path,text -quiet -errors "$page" 2>&1 || true)
   if printf '%s\n' "$tidy_output" | rg -q ' - Error:'; then
     printf '%s\n' "$tidy_output"
     exit 1
@@ -30,7 +30,7 @@ test "$(cat CNAME)" = "uthmanallison.com"
 test -f assets/img/social-card.png
 test "$(stat -f %z assets/img/social-card.png)" -lt 307200
 rg -q 'G-VWG0C7WTQ4' js/analytics.js
-! rg -i 'bootstrap|fontawesome|iconify|vendor/devicons|fonts\.googleapis' --glob '*.html' --glob '*.css' --glob '*.js'
+! rg -i 'bootstrap|fontawesome|iconify|vendor/devicons|fonts\.googleapis' --glob '*.html' --glob '*.css' --glob '*.js' .
 node scripts/check-analytics.js
 
 printf '%s\n' "Site checks passed."

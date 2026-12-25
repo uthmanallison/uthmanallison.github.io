@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Backend engineer Abiodun Uthman Allison builds reliable APIs, asynchronous pipelines, and AI systems for finance and offline learning in production.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0b0b0b">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Abiodun Uthman Allison | Backend and AI Engineer">
   <meta property="og:description" content="Reliable backend systems for AI, finance, and offline learning—built for retries, weak networks, and real-world constraints.">
@@ -68,27 +68,66 @@
   <main id="main">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="context-line">Lagos, Nigeria · Backend and AI Engineer</p>
+        <div class="hero-identity">
+          <img src="/assets/img/profile.jpg" width="96" height="96" alt="Portrait of Abiodun Uthman Allison">
+          <p><strong>Abiodun Uthman Allison</strong>Lagos, Nigeria</p>
+        </div>
         <h1 id="hero-title">Backend engineer designing reliable systems.</h1>
-        <p class="hero-summary">I build backend and AI systems that stay dependable when the real world gets messy.</p>
+        <p class="hero-summary">I build the backends around AI: document pipelines, RAG support tools, and multi-tenant platforms that keep working when retries, bad inputs, and real users show up.</p>
         <div class="actions">
           <a class="button button-primary" href="#work">View selected work</a>
           <a class="button" href="/tex/AbiodunAllisonCV.pdf" data-analytics-event="resume_download" data-analytics-label="hero_resume">View résumé</a>
           <a class="button" href="mailto:allisonabiodun@gmail.com" data-analytics-event="contact_click" data-analytics-label="hero_email">Email me</a>
         </div>
       </div>
-      <aside class="system-index" aria-label="Engineering focus">
-        <div class="portrait-wrap">
-          <img src="/assets/img/profile.jpg" width="112" height="112" alt="Portrait of Abiodun Uthman Allison">
-          <p>Systems I work across</p>
-        </div>
-        <ul>
-          <li><span>Languages</span>Python · TypeScript</li>
-          <li><span>Services</span>FastAPI · NestJS</li>
-          <li><span>State</span>PostgreSQL · Redis</li>
-          <li><span>Workloads</span>AI pipelines · distributed jobs</li>
-        </ul>
-      </aside>
+      <figure class="retry-diagram">
+        <svg viewBox="0 0 400 350" role="img" aria-label="A queue delivers one job three times. On attempt 1 the worker crashes. On attempt 2 the worker saves the result to the database, but its reply to the queue is lost. On attempt 3 the worker finds the result already saved, skips the work, and replies done.">
+          <text class="retry-actor" x="40" y="14">Queue</text>
+          <text class="retry-actor" x="200" y="14">Worker</text>
+          <text class="retry-actor" x="360" y="14">Database</text>
+          <path class="retry-lifeline" d="M40 26V350M200 26V350M360 26V350"/>
+          <g class="retry-step retry-step-1">
+            <text x="120" y="57">Attempt 1</text>
+            <path class="retry-line" d="M40 66H191"/>
+            <path class="retry-fail" d="M194 60L206 72M206 60L194 72"/>
+            <text class="retry-note" x="216" y="71">Worker crashes</text>
+          </g>
+          <g class="retry-step retry-step-2">
+            <text x="120" y="123">Attempt 2</text>
+            <path class="retry-line" d="M40 132H199M192 127L199 132L192 137"/>
+          </g>
+          <g class="retry-step retry-step-3">
+            <text class="retry-key" x="280" y="149">Save result</text>
+            <path class="retry-line retry-line-key" d="M200 158H352"/>
+            <path class="retry-saved" d="M360 158h0"/>
+          </g>
+          <g class="retry-step retry-step-4">
+            <path class="retry-line retry-line-lost" d="M200 186H130"/>
+            <path class="retry-fail" d="M114 180L126 192M126 180L114 192"/>
+            <text x="120" y="211">Reply lost</text>
+          </g>
+          <g class="retry-step retry-step-5">
+            <text x="120" y="255">Attempt 3</text>
+            <path class="retry-line" d="M40 264H199M192 259L199 264L192 269"/>
+          </g>
+          <g class="retry-step retry-step-6">
+            <text x="280" y="281">Already saved</text>
+            <path class="retry-line" d="M200 290H359M352 285L359 290L352 295M208 285L201 290L208 295"/>
+          </g>
+          <g class="retry-step retry-step-7">
+            <text class="retry-key" x="120" y="313">Done</text>
+            <path class="retry-line retry-line-key" d="M200 322H41M48 317L41 322L48 327"/>
+          </g>
+        </svg>
+        <figcaption>One job, delivered three times, saved once.</figcaption>
+      </figure>
+      <dl class="hero-stack">
+        <div><dt>Languages</dt><dd>Python, TypeScript</dd></div>
+        <div><dt>Services</dt><dd>FastAPI, NestJS</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL, Redis</dd></div>
+        <div><dt>AI</dt><dd>LangChain, LangGraph</dd></div>
+        <div><dt>Cloud</dt><dd>AWS, Google Cloud</dd></div>
+      </dl>
     </section>
 
     <section class="section shell" id="work" aria-labelledby="work-title">
@@ -100,22 +139,43 @@
         <article class="project-record">
           <div class="project-name">
             <h3>Job Search Agent</h3>
-            <p>FastAPI · LangGraph · PostgreSQL</p>
+            <p>FastAPI, LangGraph, PostgreSQL</p>
           </div>
-          <p>A multi-user job intelligence pipeline that filters deterministically before LLM scoring, then persists explainable results and sends idempotent digests.</p>
-          <div class="record-actions">
-            <a href="/work/job-search-agent/" data-analytics-event="project_open" data-analytics-label="job_search_agent">Read case study</a>
+          <div class="project-body">
+            <p>A multi-user job intelligence pipeline that filters deterministically before LLM scoring, then persists explainable results and sends idempotent digests.</p>
+            <div class="record-actions">
+              <a href="/work/job-search-agent/" data-analytics-event="project_open" data-analytics-label="job_search_agent">Read case study</a>
+            </div>
           </div>
+          <figure class="listing-flow">
+            <ol class="flow-stages">
+              <li><strong>Search</strong><span>Several job providers</span></li>
+              <li><strong>Dedupe</strong><span>One record per job</span></li>
+              <li><strong>Hard filter</strong><span>Age, location, title, salary</span></li>
+              <li><strong>LLM score</strong><span>Semantic fit</span></li>
+              <li><strong>Digest</strong><span>One email, no repeats</span></li>
+            </ol>
+            <svg class="flow-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="flow-gates" d="M0 0V100M20 0V100M40 0V100M60 0V100M80 0V100"/>
+              <path class="flow-dropped" d="M0 5H20M0 11H40M0 17H20M0 23H60M0 29H40M0 41H20M0 47H40M0 53H40M0 59H20M0 71H60M0 77H40M0 83H20M0 89H40M0 95H60"/>
+              <path class="flow-kept" d="M0 35H99M0 65H99"/>
+              <path class="flow-ends" d="M20 5h0M40 11h0M20 17h0M60 23h0M40 29h0M20 41h0M40 47h0M40 53h0M20 59h0M60 71h0M40 77h0M20 83h0M40 89h0M60 95h0"/>
+              <path class="flow-ends-kept" d="M99 35h0M99 65h0"/>
+            </svg>
+            <figcaption>Illustration: each line is a job listing. Duplicates and clear mismatches stop before they can cost an LLM call.</figcaption>
+          </figure>
         </article>
         <article class="project-record">
           <div class="project-name">
             <h3>Melanoma Detection</h3>
-            <p>EfficientNet · BiLSTM · Streamlit</p>
+            <p>EfficientNet, BiLSTM, Streamlit</p>
           </div>
-          <p>A Streamlit research prototype that turns a trained EfficientNetB6 + BiLSTM model into an interactive lesion-image classification workflow.</p>
-          <div class="record-actions">
-            <a href="/work/melanoma-detection/" data-analytics-event="project_open" data-analytics-label="melanoma_detection">Read case study</a>
-            <a href="https://github.com/alliwene/cancer-streamlit" rel="noreferrer" data-analytics-event="project_open" data-analytics-label="melanoma_detection">View on GitHub</a>
+          <div class="project-body">
+            <p>A Streamlit research prototype that turns a trained EfficientNetB6 + BiLSTM model into an interactive lesion-image classification workflow.</p>
+            <div class="record-actions">
+              <a href="/work/melanoma-detection/" data-analytics-event="project_open" data-analytics-label="melanoma_detection">Read case study</a>
+              <a href="https://github.com/alliwene/cancer-streamlit" rel="noreferrer" data-analytics-event="project_open" data-analytics-label="melanoma_detection">View on GitHub</a>
+            </div>
           </div>
         </article>
       </div>
@@ -124,101 +184,93 @@
     <section class="section shell" id="experience" aria-labelledby="experience-title">
       <div class="section-heading">
         <h2 id="experience-title">Experience</h2>
-        <p>Recent backend and cloud work. Full history is in my résumé.</p>
+        <p>Backend, AI, and cloud work. More detail is on <a href="https://www.linkedin.com/in/uthmanallison" rel="noreferrer" data-analytics-event="contact_click" data-analytics-label="experience_linkedin">LinkedIn</a>.</p>
       </div>
       <div class="timeline">
         <article>
           <div>
-            <h3>Backend Engineer</h3>
-            <p class="company">AwaLedger</p>
+            <h3>SupportIQ</h3>
+            <p class="company">Backend Engineer, part-time</p>
           </div>
-          <p>Built the FastAPI financial backend and its detached AI-processing path using clean architecture, PostgreSQL, transactional outbox delivery, Pub/Sub, Redis duplicate locks, typed Gemini output, and secure callbacks.</p>
-          <time datetime="2025-04">Apr 2025–Apr 2026</time>
+          <div class="role-body">
+            <p>Building the FastAPI backend of an early-stage, multi-tenant AI customer support platform, including subscription billing.</p>
+          </div>
+          <time datetime="2026-07">Jul 2026–Present</time>
         </article>
         <article>
           <div>
-            <h3>Backend Engineer</h3>
-            <p class="company">Tog Lab</p>
+            <h3>AI-4AI</h3>
+            <p class="company">Backend Engineer, volunteer</p>
           </div>
-          <p>Built NestJS services, authentication flows, relational data access, serverless document pipelines, and retrieval-augmented conversational systems on AWS.</p>
-          <time datetime="2023-06">Jun 2023–Mar 2025</time>
+          <div class="role-body">
+            <p>Building the NestJS API and admin app for an offline-first AI literacy platform, covering course delivery, assessments, and learner progress that syncs reliably after time offline.</p>
+            <div class="record-actions"><a href="/work/offline-literacy-platform/" data-analytics-event="project_open" data-analytics-label="offline_literacy">Read case study</a></div>
+          </div>
+          <time datetime="2026-04">Apr 2026–Present</time>
         </article>
         <article>
           <div>
-            <h3>AWS Cloud Instructor</h3>
-            <p class="company">HiiT Plc.</p>
+            <h3>AwaLedger</h3>
+            <p class="company">Backend Engineer, part-time</p>
           </div>
-          <p>Taught practical cloud fundamentals across compute, storage, networking, security, and databases using the AWS console and command line.</p>
-          <time datetime="2022-06">Jun–Sep 2022</time>
+          <div class="role-body">
+            <p>Built the FastAPI and PostgreSQL backend that turns receipts into structured bookkeeping records and insights for African small businesses.</p>
+            <ul>
+              <li>Receipt ingestion with Google Cloud Vision, LLM text refinement, and de-duplication by content hash.</li>
+              <li>A Pub/Sub insights worker using Gemini, with Redis locks against duplicate processing.</li>
+              <li>A transactional outbox, idempotent webhooks, rate limiting, and a security and performance audit.</li>
+            </ul>
+            <div class="record-actions"><a href="/work/awaledger/" data-analytics-event="project_open" data-analytics-label="awaledger">Read case study</a></div>
+          </div>
+          <time datetime="2025-05">May 2025–Apr 2026</time>
+        </article>
+        <article>
+          <div>
+            <h3>Tog Lab</h3>
+            <p class="company">Backend Engineer, joined as an intern</p>
+          </div>
+          <div class="role-body">
+            <p>Built NestJS services and retrieval-based chatbots on AWS, after ten months as an intern working on REST APIs and PostgreSQL schemas.</p>
+            <ul>
+              <li>A RAG chatbot over company content, using LangChain.js, Next.js, and Pinecone.</li>
+              <li>Lambda functions that keep the vector store in sync whenever source documents change.</li>
+              <li>CI/CD with AWS CodePipeline and infrastructure as code with AWS CDK.</li>
+            </ul>
+          </div>
+          <time datetime="2022-08">Aug 2022–Mar 2025</time>
         </article>
       </div>
+      <ul class="compact-list earlier-roles" aria-label="Earlier roles">
+        <li><div><h3>AWS Cloud Instructor</h3><p>HiiT Plc.</p></div><time datetime="2022-07">Jul–Sep 2022</time></li>
+        <li><div><h3>Machine Learning Engineer Intern</h3><p>Rural Farmers Hub</p></div><time datetime="2020-08">Aug–Oct 2020</time></li>
+      </ul>
     </section>
 
-    <section class="section shell" id="volunteering" aria-labelledby="volunteering-title">
+    <section class="section shell split-section" id="volunteering" aria-labelledby="volunteering-title">
       <div class="section-heading">
         <h2 id="volunteering-title">Volunteering</h2>
-        <p>Helping learners explore programming and machine learning through practical projects.</p>
       </div>
-      <div class="timeline">
-        <article>
-          <div>
-            <h3>AI+ Volunteer Tutor</h3>
-            <p class="company">Data Science Nigeria · AI Club for School</p>
-          </div>
-          <p>Introduced 12 pupils in grades 4–6 to AI and Scratch through hands-on exercises, then guided them in building a catch-an-apple game.</p>
-          <time datetime="2021-09">Sep 2021–May 2022</time>
-        </article>
-        <article>
-          <div>
-            <h3>Volunteer Tutor</h3>
-            <p class="company">Programming Workshop for Scientists in Africa</p>
-          </div>
-          <p>Facilitated breakout sessions in a two-week workshop, helping scientists practice Python and introductory machine learning and complete a group book recommender project.</p>
-          <time datetime="2021-08">Aug–Sep 2021</time>
-        </article>
-        <article>
-          <div>
-            <h3>AI Invasion Facilitator</h3>
-            <p class="company">Data Science Nigeria</p>
-          </div>
-          <p>Co-facilitated a five-day introduction to machine learning with Python exercises, then introduced participants to Kaggle challenges and joined a four-day hackathon.</p>
-          <time datetime="2021-06">Jun 2021</time>
-        </article>
-      </div>
+      <ul class="compact-list">
+        <li><div><h3>Backend Engineer</h3><p>immer</p></div><time datetime="2023-06">Jun 2023–Feb 2024</time></li>
+        <li><div><h3>AI Club for Schools Tutor</h3><p>Data Science Nigeria. Taught Scratch to 12 pupils in grades 4–6, who built a catch-an-apple game.</p></div><time datetime="2021-09">Sep 2021–Sep 2022</time></li>
+        <li><div><h3>Volunteer Tutor</h3><p>Programming Workshop for Scientists in Africa. Led Python and machine learning breakout sessions.</p></div><time datetime="2021-08">Aug–Sep 2021</time></li>
+        <li><div><h3>AI Invasion Facilitator</h3><p>Data Science Nigeria. Introduced participants to machine learning and Kaggle competitions.</p></div><time datetime="2021-06">Jun 2021, May 2022</time></li>
+      </ul>
     </section>
 
-    <section class="section shell" id="education" aria-labelledby="education-title">
+    <section class="section shell split-section" id="education" aria-labelledby="education-title">
       <div class="section-heading">
-        <h2 id="education-title">Education</h2>
-        <p>Mathematics, machine learning, cloud, and software development.</p>
+        <h2 id="education-title">Education and training</h2>
       </div>
-      <div class="timeline education-list">
-        <article>
-          <div><h3>Software Development</h3><p class="company">elev8 · Microsoft</p></div>
-          <p>Professional software-development training.</p>
-          <time datetime="2022">2022</time>
-        </article>
-        <article>
-          <div><h3>AWS re/Start Graduate</h3><p class="company">HiiT Plc.</p></div>
-          <p>Cloud foundations covering AWS infrastructure, operations, security, and support.</p>
-          <time datetime="2022">2022</time>
-        </article>
-        <article>
-          <div><h3>AWS Machine Learning Nanodegree</h3><p class="company">Udacity</p></div>
-          <p>Applied machine-learning workflows and deployment on AWS.</p>
-          <time datetime="2021">2021</time>
-        </article>
-        <article>
-          <div><h3>MS Mathematics</h3><p class="company">University of Ibadan</p></div>
-          <p>Dissertation: Optimizing Deep Neural Networks and Classifying Plant Disease using ConvNets.</p>
-          <time datetime="2018">2018–2021</time>
-        </article>
-        <article>
-          <div><h3>BS Mathematics</h3><p class="company">Federal University of Agriculture, Abeokuta</p></div>
-          <p>Undergraduate study in mathematics.</p>
-          <time datetime="2011">2011–2015</time>
-        </article>
-      </div>
+      <ul class="compact-list">
+        <li><div><h3>MS Mathematics</h3><p>University of Ibadan. Dissertation on optimizing deep neural networks and classifying plant disease with ConvNets.</p></div><time datetime="2018">2018–2021</time></li>
+        <li><div><h3>BS Mathematics</h3><p>Federal University of Agriculture, Abeokuta</p></div><time datetime="2011">2011–2015</time></li>
+        <li><div><h3>Neo4j-backed Chatbot with TypeScript</h3><p>Neo4j certificate</p></div><time datetime="2024">2024</time></li>
+        <li><div><h3>DevOps on AWS Specialization</h3><p>Coursera</p></div><time datetime="2022">2022</time></li>
+        <li><div><h3>Software Engineering Apprenticeship</h3><p>elev8 education</p></div><time datetime="2022">2022</time></li>
+        <li><div><h3>AWS re/Start Graduate</h3><p>Amazon Web Services, through Lonadek Inc.</p></div><time datetime="2021">2021</time></li>
+        <li><div><h3>AWS Machine Learning Nanodegree</h3><p>Udacity</p></div><time datetime="2021">2021</time></li>
+      </ul>
     </section>
 
     <section class="section shell split-section" id="about" aria-labelledby="about-title">
@@ -227,7 +279,7 @@
       </div>
       <div class="prose">
         <p>I care most about the seams where reliable software usually fails: ownership boundaries, retries, duplicate delivery, weak connectivity, expensive model calls, and incomplete observability.</p>
-        <p>My work spans Python and TypeScript services, relational data modeling, asynchronous jobs, cloud infrastructure, and applied language models. I prefer explicit invariants and small operational surfaces over fashionable complexity.</p>
+        <p>That means the unglamorous parts: transactional outboxes, idempotent webhooks, row-level security, rate limits, audit trails, and tests. I prefer explicit invariants and small operational surfaces over fashionable complexity.</p>
       </div>
     </section>
 
@@ -235,7 +287,7 @@
       <div class="shell contact-inner">
         <div>
           <h2 id="contact-title">Let’s build something dependable.</h2>
-          <p>I’m available for backend and AI engineering roles.</p>
+          <p>I’m open to remote backend and AI-integration roles, and freelance work.</p>
         </div>
         <div class="contact-links">
           <a href="mailto:allisonabiodun@gmail.com" data-analytics-event="contact_click" data-analytics-label="footer_email">Email</a>
